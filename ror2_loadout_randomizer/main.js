@@ -47,7 +47,7 @@ function fadeIn() {
         targets: ".skillitem",
         translateX: [-20, 0],
         opacity: [0, 1],
-        delay: anime.stagger(300),
+        delay: anime.stagger(100),
         duration: 300
     });
 
@@ -64,7 +64,7 @@ function fadeIn() {
         targets: ".artifact-image",
         scale: [0, 1],
         opacity: [0, 1],
-        delay: anime.stagger(200, {grid: [4, 4], from: "center"}),
+        delay: anime.stagger(100, {grid: [4, 4], from: "center"}),
         duration: 300
     });
 
@@ -73,7 +73,7 @@ function fadeIn() {
         targets: ".artifact-box",
         translateX: [-20, 0],
         opacity: [0, 1],
-        delay: anime.stagger(300),
+        delay: anime.stagger(100),
         duration: 300
     });
 
@@ -135,7 +135,7 @@ document.getElementById("reroll-button").onclick = function() {
 }
 
 // Slider functionality
-let minRangeValueGap = 1;
+let minRangeValueGap = 0;
 const range = document.getElementById("range-track");
 const minval = document.querySelector(".minvalue");
 const maxval = document.querySelector(".maxvalue");
@@ -170,8 +170,18 @@ const setMaxValueOutput = () => {
     maxval.innerHTML = rangeInput[1].value;
 };
 
+// When the handles share a number, keep on top the one that can still move
+const updateStacking = () => {
+    const stacked = minRange === maxRange;
+    const minOnTop = stacked && minRange > rangeInput[0].max / 2;
+    rangeInput[0].style.zIndex = minOnTop ? "2" : "1";
+    rangeInput[1].style.zIndex = minOnTop ? "1" : "2";
+    rangeInput.forEach((input) => input.classList.toggle("stacked", stacked));
+};
+
 setMinValueOutput()
 setMaxValueOutput()
+updateStacking()
 minRangeFill()
 maxRangeFill()
 MinVlaueBubbleStyle()
@@ -189,21 +199,20 @@ rangeInput.forEach((input) => {
         MaxVlaueBubbleStyle();
 
         if (maxRange - minRange < minRangeValueGap) {
-            if (e.target.className === "min") {
+            if (e.target.classList.contains("min")) {
                 rangeInput[0].value = maxRange - minRangeValueGap;
                 setMinValueOutput();
                 minRangeFill();
                 MinVlaueBubbleStyle();
-                e.target.style.zIndex = "2"
             }
             else {
                 rangeInput[1].value = minRange + minRangeValueGap;
-                e.target.style.zIndex = "2"
                 setMaxValueOutput();
                 maxRangeFill();
                 MaxVlaueBubbleStyle();
             }
-        } 
+        }
+        updateStacking();
     });
 });
 

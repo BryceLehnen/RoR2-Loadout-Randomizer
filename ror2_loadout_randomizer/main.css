@@ -136,7 +136,7 @@ body {
     left: 0;
     font-size: 18px;
     font-family: "Bombardier";
-    transition: left 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: left 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
     will-change: left, transform;
 }
 
@@ -151,13 +151,16 @@ body {
     right: 0;
     font-size: 18px;
     font-family: "Bombardier";
-    transition: right 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: right 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
     will-change: right, transform;
 }
 
 input {
     position: absolute;
-    width: 100%;
+    /* 22px = thumb width, so thumb centers reach the bar's ends */
+    width: calc(100% + 22px);
+    left: -11px;
+    margin: 0;
     height: 5px;
     background: none;
     pointer-events: none;
@@ -185,6 +188,12 @@ input::-moz-range-thumb {
     -moz-appearance: none;
     cursor: pointer;
     margin-top: 30%;
+}
+input.stacked::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px white;
+}
+input.stacked::-moz-range-thumb {
+    box-shadow: 0 0 0 3px white;
 }
 
 .button {
