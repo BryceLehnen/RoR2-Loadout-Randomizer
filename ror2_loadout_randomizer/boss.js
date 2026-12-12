@@ -31,6 +31,16 @@ let boss_list = {
             name: "Solus Wing",
             color: "#5ab0b7",
             icon: "Solus_Wing.webp",
+        },
+        {
+            name: "Anima Harvester",
+            color: "#90af00",
+            icon: "Anima_Harvester.webp",
+        },
+        {
+            name: "Echo of Providence",
+            color: "#f3cc78",
+            icon: "Echo_of_Providence.webp",
         }
     ]
 }
