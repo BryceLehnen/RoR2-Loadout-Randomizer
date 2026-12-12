@@ -36,6 +36,10 @@ export const artificer = {
                 {
                     name: "Snapfreeze",
                     icon: "Snapfreeze.webp"
+                },
+                {
+                    name: "Tectonic Blast",
+                    icon: "Tectonic_Blast.webp"
                 }
             ]
         },

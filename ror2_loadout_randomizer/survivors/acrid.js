@@ -58,6 +58,10 @@ export const acrid = {
                 {
                     name: "Epidemic",
                     icon: "Epidemic.webp"
+                },
+                {
+                    name: "Cloying Breath",
+                    icon: "Cloying_Breath.webp"
                 }
             ]
         }

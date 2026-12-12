@@ -49,6 +49,10 @@ export const commando = {
                 {
                     name: "Frag Grenade",
                     icon: "Frag_Grenade.webp"
+                },
+                {
+                    name: "Sabotage",
+                    icon: "Sabotage.webp"
                 }
             ]
         }

@@ -36,6 +36,10 @@ export const rex = {
                 {
                     name: "Bramble Volley",
                     icon: "Bramble_Volley.webp"
+                },
+                {
+                    name: "Proliferation",
+                    icon: "Proliferation.webp"
                 }
             ]
         },

@@ -10,6 +10,10 @@ export const engineer = {
                 {
                     name: "Bouncing Grenades",
                     icon: "Bouncing_Grenades.webp"
+                },
+                {
+                    name: "Laser Cutter",
+                    icon: "Laser_Cutter.webp"
                 }
             ]
         },

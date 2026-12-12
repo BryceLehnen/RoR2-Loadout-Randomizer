@@ -16,6 +16,8 @@ import { false_son } from "./survivors/false_son.js";
 import { chef } from "./survivors/chef.js";
 import { operator } from "./survivors/operator.js";
 import { drifter } from "./survivors/drifter.js";
+import { enforcer } from "./survivors/enforcer.js";
+import { acolyte } from "./survivors/acolyte.js";
 
 let survivor_list = [
     acrid,
@@ -35,7 +37,9 @@ let survivor_list = [
     false_son,
     chef,
     operator,
-    drifter
+    drifter,
+    enforcer,
+    acolyte
 ];
 
 export function randomizeSurvivor(seed) {

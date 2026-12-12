@@ -23,6 +23,10 @@ export const huntress = {
                 {
                     name: "Laser Glaive",
                     icon: "Laser_Glaive.webp"
+                },
+                {
+                    name: "Laser Cyclone",
+                    icon: "Laser_Cyclone.webp"
                 }
             ]
         },
